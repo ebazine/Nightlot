@@ -1598,7 +1598,14 @@ function renderStreak(){
 }
 function goalCelebration(){
   sCelebrate(); say('You reached your star goal for today! Amazing!');
-  for(var k=0;k<4;k++) setTimeout(function(){ confetti(16); }, k*220);
+  var k=0;
+  function popConfetti(){
+    if(k>=4) return;
+    confetti(16);
+    k++;
+    if(k<4) setTimeout(popConfetti, 220);
+  }
+  popConfetti();
   var ov=document.createElement('div'); ov.className='overlay';
   ov.innerHTML='<div class="pop-card"><div class="big">🏆</div><div class="txt">Daily goal!</div>'+
     '<div class="sub">You earned '+(Store.data.dailyGoal||10)+' stars today ⭐</div>'+
