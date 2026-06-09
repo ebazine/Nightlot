@@ -682,6 +682,7 @@ var milestonePending=false, celebrating=false;
 var audioCtx=null, tapNeeded=0, tapDone=0;
 var playStart=0, breakShown=false, breakTimer=null;
 var currentQ=null, reviewing=false, reviewingItem=null;
+var cachedBtns=[];
 var INTERVALS=[0,1,2,4,7];   // Leitner box -> days until due again
 var pendingNewStreak=null;
 var SETUP_MODES={tap:1,compare:1,make:1,peek:1,balance:1,pyramid:1,memory:1};
@@ -993,6 +994,7 @@ function buildAnswers(step, count){
     (function(v){ var btn=document.createElement('button'); btn.className='ans'; btn.textContent=v;
       btn.onclick=function(){ choose(v,btn); }; box.appendChild(btn); })(list[k]);
   }
+  cachedBtns=document.querySelectorAll('#answers .ans');
 }
 
 /* ============================================================
@@ -1038,7 +1040,7 @@ function markCircle(btn){ btn.classList.add('circled'); }
 function fillBlank(v){ var b=$('subBlank'); if(b){ b.textContent=v; b.classList.add('filled'); } }
 function giveHelp(){
   helping=true;
-  var btns=document.querySelectorAll('#answers .ans'), correctBtn=null;
+  var btns=cachedBtns, correctBtn=null;
   for(var i=0;i<btns.length;i++){
     if(parseInt(btns[i].textContent,10)===answer) correctBtn=btns[i]; else btns[i].classList.add('used');
   }
@@ -1549,13 +1551,14 @@ function buildShapeAnswers(options, correctLabel){
       box.appendChild(btn);
     })(options[k]);
   }
+  cachedBtns=document.querySelectorAll('#answers .ans');
 }
 function chooseLabel(label, correctLabel, btn){
   if(locked) return; initAudio();
   if(label===correctLabel){ btn.classList.add('right'); succeed(tries>0); }
   else{ tries++; if(tries===1) enqueueReview(); sWrong(); btn.classList.add('wrong'); btn.classList.add('used');
     bubble(pick(RETRY)); say(pick(RETRY)); setTimeout(function(){ btn.classList.remove('wrong'); },450);
-    if(tries>=2){ var bs=document.querySelectorAll('#answers .ans'); for(var i=0;i<bs.length;i++){ if(bs[i].textContent===correctLabel) bs[i].classList.add('hint'); else bs[i].classList.add('used'); } say("It's a "+correctLabel+"."); }
+    if(tries>=2){ var bs=cachedBtns; for(var i=0;i<bs.length;i++){ if(bs[i].textContent===correctLabel) bs[i].classList.add('hint'); else bs[i].classList.add('used'); } say("It's a "+correctLabel+"."); }
   }
 }
 
