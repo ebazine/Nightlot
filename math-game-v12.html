@@ -718,8 +718,16 @@ function tone(freq,dur,type,when,vol){
   g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur+0.03);
 }
-function sCorrect(){ tone(523,0.14,'triangle',0); tone(659,0.14,'triangle',0.11); tone(784,0.14,'triangle',0.22); tone(1047,0.28,'triangle',0.33); }
-function sWrong(){ tone(330,0.16,'sine',0,0.13); tone(294,0.2,'sine',0.13,0.13); }
+function sCorrect() {
+  tone(523, 0.14, 'triangle', 0);
+  tone(659, 0.14, 'triangle', 0.11);
+  tone(784, 0.14, 'triangle', 0.22);
+  tone(1047, 0.28, 'triangle', 0.33);
+}
+function sWrong() {
+  tone(330, 0.16, 'sine', 0, 0.13);
+  tone(294, 0.2, 'sine', 0.13, 0.13);
+}
 function sCelebrate(){ var n=[523,587,659,784,880,1047,1175]; for(var i=0;i<n.length;i++) tone(n[i],0.24,'triangle',i*0.09); }
 function sTap(){ tone(680,0.07,'sine',0,0.1); }
 function sCount(i){ tone(440+i*40,0.12,'triangle',0,0.14); }
