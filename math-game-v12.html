@@ -1038,7 +1038,8 @@ function markCircle(btn){ btn.classList.add('circled'); }
 function fillBlank(v){ var b=$('subBlank'); if(b){ b.textContent=v; b.classList.add('filled'); } }
 function giveHelp(){
   helping=true;
-  var btns=document.querySelectorAll('#answers .ans'), correctBtn=null;
+  var ansBox=$('answers'), correctBtn=null;
+  var btns = ansBox ? ansBox.getElementsByClassName('ans') : [];
   for(var i=0;i<btns.length;i++){
     if(parseInt(btns[i].textContent,10)===answer) correctBtn=btns[i]; else btns[i].classList.add('used');
   }
@@ -1555,7 +1556,7 @@ function chooseLabel(label, correctLabel, btn){
   if(label===correctLabel){ btn.classList.add('right'); succeed(tries>0); }
   else{ tries++; if(tries===1) enqueueReview(); sWrong(); btn.classList.add('wrong'); btn.classList.add('used');
     bubble(pick(RETRY)); say(pick(RETRY)); setTimeout(function(){ btn.classList.remove('wrong'); },450);
-    if(tries>=2){ var bs=document.querySelectorAll('#answers .ans'); for(var i=0;i<bs.length;i++){ if(bs[i].textContent===correctLabel) bs[i].classList.add('hint'); else bs[i].classList.add('used'); } say("It's a "+correctLabel+"."); }
+    if(tries>=2){ var ansBox=$('answers'); var bs = ansBox ? ansBox.getElementsByClassName('ans') : []; for(var i=0;i<bs.length;i++){ if(bs[i].textContent===correctLabel) bs[i].classList.add('hint'); else bs[i].classList.add('used'); } say("It's a "+correctLabel+"."); }
   }
 }
 
