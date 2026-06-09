@@ -1600,10 +1600,14 @@ function goalCelebration(){
   sCelebrate(); say('You reached your star goal for today! Amazing!');
   for(var k=0;k<4;k++) setTimeout(function(){ confetti(16); }, k*220);
   var ov=document.createElement('div'); ov.className='overlay';
+  var dailyGoal = Store.data.dailyGoal || 10;
+  var streak = Store.data.streak || 0;
   ov.innerHTML='<div class="pop-card"><div class="big">🏆</div><div class="txt">Daily goal!</div>'+
-    '<div class="sub">You earned '+(Store.data.dailyGoal||10)+' stars today ⭐</div>'+
-    '<div class="sub" style="margin-top:.6vh">🔥 '+(Store.data.streak||0)+'-day streak</div>'+
+    '<div class="sub" id="goal-sub"></div>'+
+    '<div class="sub" style="margin-top:.6vh" id="streak-sub"></div>'+
     '<button class="pop-btn">Yay! ▶</button></div>';
+  ov.querySelector('#goal-sub').textContent = 'You earned ' + dailyGoal + ' stars today ⭐';
+  ov.querySelector('#streak-sub').textContent = '🔥 ' + streak + '-day streak';
   function dismiss(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }
   ov.querySelector('.pop-btn').onclick=dismiss; ov.onclick=function(e){ if(e.target===ov) dismiss(); };
   $('app').appendChild(ov); setTimeout(dismiss,4200);
