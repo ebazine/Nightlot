@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Benchmark</title>
+</head>
+<body>
+  <div id="answers">
+    <button class="ans">A</button>
+    <button class="ans">B</button>
+    <button class="ans">C</button>
+    <button class="ans">D</button>
+  </div>
+  <script>
+    function benchDOM() {
+      const start = performance.now();
+      for (let k = 0; k < 100000; k++) {
+        var bs=document.querySelectorAll('#answers .ans');
+        for(var i=0;i<bs.length;i++){
+          if(bs[i].textContent==='C') bs[i].classList.add('hint');
+          else bs[i].classList.add('used');
+        }
+      }
+      return performance.now() - start;
+    }
+
+    function benchCached(buttons) {
+      const start = performance.now();
+      for (let k = 0; k < 100000; k++) {
+        for(var i=0;i<buttons.length;i++){
+          if(buttons[i].textContent==='C') buttons[i].classList.add('hint');
+          else buttons[i].classList.add('used');
+        }
+      }
+      return performance.now() - start;
+    }
+
+    const buttons = Array.from(document.querySelectorAll('#answers .ans'));
+    console.log("DOM Query Time:", benchDOM(), "ms");
+    console.log("Cached Array Time:", benchCached(buttons), "ms");
+  </script>
+</body>
+</html>
