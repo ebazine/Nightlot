@@ -1094,7 +1094,7 @@ function awardStar(){
 }
 function plantCelebration(item){
   celebrating=true; sCelebrate(); say('You grew a new plant! Look at your garden!');
-  for(var k=0;k<3;k++) setTimeout(function(){ confetti(14); }, k*220);
+  (function burst(k){ confetti(14); if(k<2) setTimeout(function(){ burst(k+1); }, 220); })(0);
   var ov=document.createElement('div'); ov.className='overlay';
   ov.innerHTML='<div class="pop-card"><div class="big">'+item+'</div><div class="txt">You grew a '+item+'!</div>'+
     '<div class="sub">'+Store.data.garden.length+' growing in your garden 🌱</div><button class="pop-btn">Keep playing ▶</button></div>';
@@ -1598,7 +1598,7 @@ function renderStreak(){
 }
 function goalCelebration(){
   sCelebrate(); say('You reached your star goal for today! Amazing!');
-  for(var k=0;k<4;k++) setTimeout(function(){ confetti(16); }, k*220);
+  (function burst(k){ confetti(16); if(k<3) setTimeout(function(){ burst(k+1); }, 220); })(0);
   var ov=document.createElement('div'); ov.className='overlay';
   ov.innerHTML='<div class="pop-card"><div class="big">🏆</div><div class="txt">Daily goal!</div>'+
     '<div class="sub">You earned '+(Store.data.dailyGoal||10)+' stars today ⭐</div>'+
