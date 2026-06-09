@@ -1096,8 +1096,11 @@ function plantCelebration(item){
   celebrating=true; sCelebrate(); say('You grew a new plant! Look at your garden!');
   for(var k=0;k<3;k++) setTimeout(function(){ confetti(14); }, k*220);
   var ov=document.createElement('div'); ov.className='overlay';
-  ov.innerHTML='<div class="pop-card"><div class="big">'+item+'</div><div class="txt">You grew a '+item+'!</div>'+
-    '<div class="sub">'+Store.data.garden.length+' growing in your garden 🌱</div><button class="pop-btn">Keep playing ▶</button></div>';
+  ov.innerHTML='<div class="pop-card"><div class="big"></div><div class="txt"></div>'+
+    '<div class="sub"></div><button class="pop-btn">Keep playing ▶</button></div>';
+  ov.querySelector('.big').textContent=item;
+  ov.querySelector('.txt').textContent='You grew a '+item+'!';
+  ov.querySelector('.sub').textContent=Store.data.garden.length+' growing in your garden 🌱';
   function dismiss(){ if(!celebrating) return; celebrating=false; milestonePending=false; if(ov.parentNode) ov.parentNode.removeChild(ov); newQuestion(); }
   ov.querySelector('.pop-btn').onclick=dismiss; ov.onclick=function(e){ if(e.target===ov) dismiss(); };
   $('app').appendChild(ov); setTimeout(dismiss,4200);
