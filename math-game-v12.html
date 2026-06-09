@@ -1530,7 +1530,15 @@ function shapeQuestion(){
   var need=Math.min(choices(),4);
   var sameDim=[], others=[];
   for(var k=0;k<pool.length;k++){ if(pool[k].name===s.name) continue; (pool[k].dim===s.dim?sameDim:others).push(pool[k].name); }
-  function shuf(a){ for(var x=a.length-1;x>0;x--){ var y=Math.floor(Math.random()*(x+1)); var t=a[x]; a[x]=a[y]; a[y]=t; } return a; }
+  function shuf(a) {
+    for (var x = a.length - 1; x > 0; x--) {
+      var y = Math.floor(Math.random() * (x + 1));
+      var t = a[x];
+      a[x] = a[y];
+      a[y] = t;
+    }
+    return a;
+  }
   var src=shuf(sameDim.length>=need-1?sameDim:sameDim.concat(shuf(others)));
   var names=[s.name]; for(var m=0;m<src.length && names.length<need;m++){ if(names.indexOf(src[m])<0) names.push(src[m]); }
   shuf(names);
