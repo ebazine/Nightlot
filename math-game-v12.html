@@ -1542,20 +1542,22 @@ function shapeQuestion(){
 function buildShapeAnswers(options, correctLabel){
   var box=$('answers'); box.className='answers'+(options.length>=4?' compact':''); box.innerHTML='';
   $('answers').style.display='flex';
+  var buttons=[];
   for(var k=0;k<options.length;k++){
     (function(label){
       var btn=document.createElement('button'); btn.className='ans ans-word'; btn.textContent=label;
-      btn.onclick=function(){ chooseLabel(label, correctLabel, btn); };
+      buttons.push(btn);
+      btn.onclick=function(){ chooseLabel(label, correctLabel, btn, buttons); };
       box.appendChild(btn);
     })(options[k]);
   }
 }
-function chooseLabel(label, correctLabel, btn){
+function chooseLabel(label, correctLabel, btn, buttons){
   if(locked) return; initAudio();
   if(label===correctLabel){ btn.classList.add('right'); succeed(tries>0); }
   else{ tries++; if(tries===1) enqueueReview(); sWrong(); btn.classList.add('wrong'); btn.classList.add('used');
     bubble(pick(RETRY)); say(pick(RETRY)); setTimeout(function(){ btn.classList.remove('wrong'); },450);
-    if(tries>=2){ var bs=document.querySelectorAll('#answers .ans'); for(var i=0;i<bs.length;i++){ if(bs[i].textContent===correctLabel) bs[i].classList.add('hint'); else bs[i].classList.add('used'); } say("It's a "+correctLabel+"."); }
+    if(tries>=2){ for(var i=0;i<buttons.length;i++){ if(buttons[i].textContent===correctLabel) buttons[i].classList.add('hint'); else buttons[i].classList.add('used'); } say("It's a "+correctLabel+"."); }
   }
 }
 
