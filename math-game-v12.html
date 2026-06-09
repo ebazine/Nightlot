@@ -1478,12 +1478,25 @@ function peekLayout(n){
 var SHAPE_COLORS=['#ff8fb1','#5aa9ff','#ffb14a','#5fcf6a','#c084fc','#2dd4bf','#ff7a7a','#ffd23f'];
 
 /* lighten / darken a hex colour (f>1 lighter, f<1 darker) for 3D face shading */
-function shadeHex(hex,f){
-  hex=(hex||'#888888').replace('#','');
-  var r=parseInt(hex.substr(0,2),16), g=parseInt(hex.substr(2,2),16), b=parseInt(hex.substr(4,2),16);
-  function cl(x){ x=Math.round(x*f); return x<0?0:x>255?255:x; }
-  function hh(x){ var s=cl(x).toString(16); return s.length<2?'0'+s:s; }
-  return '#'+hh(r)+hh(g)+hh(b);
+function shadeHex(hex, f) {
+  hex = (hex || '#888888').replace('#', '');
+  var r = parseInt(hex.substr(0, 2), 16);
+  var g = parseInt(hex.substr(2, 2), 16);
+  var b = parseInt(hex.substr(4, 2), 16);
+
+  function clampAndScale(val) {
+    var scaled = Math.round(val * f);
+    if (scaled < 0) return 0;
+    if (scaled > 255) return 255;
+    return scaled;
+  }
+
+  function toHex(val) {
+    var str = clampAndScale(val).toString(16);
+    return str.length < 2 ? '0' + str : str;
+  }
+
+  return '#' + toHex(r) + toHex(g) + toHex(b);
 }
 /* regular n-gon points in a 120x120 box (rot in degrees; point up by default) */
 function regPoly(n,rot){
