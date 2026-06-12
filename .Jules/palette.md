@@ -1,0 +1,3 @@
+## 2024-05-18 - Ensure Meaningful Context for Decorative Emojis Linked to Data
+**Learning:** Adding `aria-label` to buttons is standard, but components mixing decorative emojis with state variables (e.g. `<div class="jar"><span class="st">⭐</span><span id="starCount">0</span></div>`) often cause screen readers to read "Star emoji 0". Applying an `aria-label` on a non-interactive wrapper `div` can cause the dynamic content inside (like the score) to be completely overridden or ignored.
+**Action:** Always wrap decorative emojis in `<span aria-hidden="true">` and provide context using a visually hidden `.sr-only` class alongside the dynamic number. For example: `<span class="sr-only">Stars earned: </span><span aria-hidden="true">⭐</span><span id="starCount">0</span>`.

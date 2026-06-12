@@ -26,6 +26,7 @@
     --yellow:#ffd23f;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  button:focus-visible{outline:4px solid var(--yellow);outline-offset:2px;border-radius:4px}
   html,body{height:100%}
   body{font-family:'Fredoka',sans-serif;color:var(--ink);background:var(--sky-bot);
     overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -41,6 +42,7 @@
   .screen{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:1.6vh;padding:2.4vh 4vw;text-align:center;animation:fadein .35s ease}
   .hidden{display:none!important}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
   @keyframes fadein{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 
   h1{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(1.9rem,8vw,3.6rem);color:#fff;
@@ -575,10 +577,10 @@
   <!-- PLAY -->
   <section id="play" class="screen hidden">
     <div class="topbar">
-      <button class="iconbtn" id="homeBtn">🏠</button>
-      <div class="jar" id="jar"><span class="st">⭐</span><span id="starCount">0</span></div>
-      <button class="iconbtn" id="gardenBtn">🌻</button>
-      <button class="iconbtn" id="replayBtn">🔊</button>
+      <button class="iconbtn" id="homeBtn" aria-label="Home">🏠</button>
+      <div class="jar" id="jar"><span class="sr-only">Stars earned: </span><span class="st" aria-hidden="true">⭐</span><span id="starCount">0</span></div>
+      <button class="iconbtn" id="gardenBtn" aria-label="Garden">🌻</button>
+      <button class="iconbtn" id="replayBtn" aria-label="Replay audio">🔊</button>
     </div>
     <div class="mode-badge" id="modeBadge"></div>
     <div class="card">
@@ -597,9 +599,9 @@
   <!-- GARDEN -->
   <section id="garden" class="screen hidden">
     <div class="garden-top">
-      <button class="iconbtn" id="gardenBack">🏠</button>
+      <button class="iconbtn" id="gardenBack" aria-label="Back to home">🏠</button>
       <div class="garden-title">🌻 Pip's Garden</div>
-      <div class="jar"><span class="st">⭐</span><span id="gardenStars">0</span></div>
+      <div class="jar"><span class="sr-only">Stars earned: </span><span class="st" aria-hidden="true">⭐</span><span id="gardenStars">0</span></div>
     </div>
     <div class="garden-empty hidden" id="gardenEmpty">Answer questions to grow your garden! 🌱</div>
     <div class="garden-pip">🦊</div>
