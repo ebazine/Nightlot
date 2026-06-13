@@ -1,0 +1,3 @@
+## 2026-06-13 - [Custom Button Accessibility]
+**Learning:** In a vanilla HTML/JS app utilizing emoji-only custom styled buttons (such as `.iconbtn` and `.theme-btn`), default visual focus indicators are frequently removed due to custom `border` and `background` styling or `outline: none` equivalents. Additionally, these buttons lack accessible names (e.g. inner text is an emoji), making them unreadable to screen readers.
+**Action:** When implementing custom icon-only buttons, explicitly add an `aria-label` providing a textual accessible name and ensure a `:focus-visible` rule is implemented globally or per-component to restore keyboard navigation focus indication.
