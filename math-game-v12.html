@@ -482,6 +482,8 @@
   .shp{animation:drop .4s ease, shfloat 3.4s ease-in-out .45s infinite}
   @keyframes shfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
+  button:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+
   @media (prefers-reduced-motion: reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -575,10 +577,10 @@
   <!-- PLAY -->
   <section id="play" class="screen hidden">
     <div class="topbar">
-      <button class="iconbtn" id="homeBtn">🏠</button>
+      <button class="iconbtn" id="homeBtn" aria-label="Home">🏠</button>
       <div class="jar" id="jar"><span class="st">⭐</span><span id="starCount">0</span></div>
-      <button class="iconbtn" id="gardenBtn">🌻</button>
-      <button class="iconbtn" id="replayBtn">🔊</button>
+      <button class="iconbtn" id="gardenBtn" aria-label="Garden">🌻</button>
+      <button class="iconbtn" id="replayBtn" aria-label="Replay audio">🔊</button>
     </div>
     <div class="mode-badge" id="modeBadge"></div>
     <div class="card">
@@ -597,7 +599,7 @@
   <!-- GARDEN -->
   <section id="garden" class="screen hidden">
     <div class="garden-top">
-      <button class="iconbtn" id="gardenBack">🏠</button>
+      <button class="iconbtn" id="gardenBack" aria-label="Home">🏠</button>
       <div class="garden-title">🌻 Pip's Garden</div>
       <div class="jar"><span class="st">⭐</span><span id="gardenStars">0</span></div>
     </div>
@@ -1158,6 +1160,7 @@ function renderThemes(){
   for(var key in THEMES){ if(!THEMES.hasOwnProperty(key)) continue;
     (function(k){ var b=document.createElement('button');
       b.className='theme-btn'+(Store.data.theme===k?' sel':''); b.textContent=THEMES[k].icon;
+      b.setAttribute('aria-label', k + ' theme');
       b.onclick=function(){ initAudio(); sTap(); Store.data.theme=k; Store.save(); renderThemes(); };
       row.appendChild(b); })(key);
   }
@@ -1183,14 +1186,14 @@ function openParent(){
       '<div class="stat"><div class="n">'+reviewCount()+'</div><div class="l">facts to review</div></div>'+
     '</div>'+
     '<div class="prow"><span class="pl">Age (sets difficulty)</span><div class="seg">'+
-      '<button class="mini" id="pAgeMinus">−</button><span class="agev" id="pAgeNum">'+d.age+'</span><button class="mini" id="pAgePlus">+</button></div></div>'+
+      '<button class="mini" id="pAgeMinus" aria-label="younger">−</button><span class="agev" id="pAgeNum">'+d.age+'</span><button class="mini" id="pAgePlus" aria-label="older">+</button></div></div>'+
     '<div class="prow"><span class="pl">Daily star goal</span><div class="seg" id="segGoal">'+
       '<button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div>'+
     '<div class="prow"><span class="pl">Number of dice</span><div class="seg" id="segDice">'+
       '<button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>'+
     '<div class="prow"><span class="pl">Voice</span><div class="seg" id="segSpeech"><button data-v="1">On</button><button data-v="0">Off</button></div></div>'+
     '<div class="prow"><span class="pl">Voice speed</span><div class="seg" id="segSlow"><button data-v="0">Normal</button><button data-v="1">Slow</button></div></div>'+
-    '<div class="panel-actions"><button class="btn-reset" id="pReset">Reset all</button><button class="btn-close" id="pClose">Done</button></div>'+
+    '<div class="panel-actions"><button class="btn-reset" id="pReset" aria-label="Reset all progress">Reset all</button><button class="btn-close" id="pClose" aria-label="Close settings">Done</button></div>'+
   '</div>';
   $('app').appendChild(ov);
   ov.onclick=function(e){ if(e.target===ov){ if(ov.parentNode)ov.parentNode.removeChild(ov); } };
