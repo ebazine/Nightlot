@@ -1423,8 +1423,6 @@ function tensQuestion(){
     visual:visual, prompt:'How many in all?',
     speech:tens+' ten'+(tens>1?'s':'')+' and '+ones+' one'+(ones===1?'':'s')+'. How many in all?' };
 }
-// for tens, distractor step is tricky: mix tens & ones near-misses
-function tensDistractorStep(){ return Math.random()<0.5?1:10; }
 
 /* ---- Quick Peek: subitizing. Flash a dot pattern, then ask. ---- */
 var peekDone=false, peekFlash=1600;
