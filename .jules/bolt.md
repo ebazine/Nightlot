@@ -1,0 +1,3 @@
+## 2024-03-22 - Optimize DOM Insertion Loops
+**Learning:** Appending directly to the DOM inside loops can trigger excessive reflows and repaints, especially when rendering features like the "garden" (which can have many elements). Using `DocumentFragment` batches these operations into a single DOM update.
+**Action:** Always look for loops creating elements and appending them. Refactor them to build a `DocumentFragment` inside the loop, and append the fragment to the DOM once the loop completes to minimize layout thrashing.
