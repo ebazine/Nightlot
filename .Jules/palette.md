@@ -1,0 +1,3 @@
+## 2024-06-25 - Icon-Only Button Accessibility and Focus
+**Learning:** Icon-only buttons (like emojis) without explicit `aria-label` attributes provide poor accessibility, as screen readers cannot interpret their purpose. Additionally, custom background or border styling often removes default visual focus indicators, breaking keyboard navigation.
+**Action:** When adding icon-only buttons, explicitly set an `aria-label` attribute describing the button's action. Simultaneously, restore keyboard focus visibility globally (e.g., using `:focus-visible`) or per component to ensure users navigating by keyboard can see which element has focus.
