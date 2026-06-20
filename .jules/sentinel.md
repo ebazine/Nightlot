@@ -1,0 +1,4 @@
+## 2024-05-18 - Prevent Prototype Pollution in localStorage Loading
+**Vulnerability:** The `Store.load` function iterated over keys in the `localStorage` JSON object and directly assigned them to `this.data` without filtering. This allowed an attacker who could modify `localStorage` to inject properties like `__proto__`, `constructor`, or `prototype`, leading to prototype pollution.
+**Learning:** Even though `localStorage` is isolated per origin, it can be manipulated via other XSS vulnerabilities or during local development/testing. Direct assignment of parsed JSON keys to an object without filtering dangerous keys is a common vector for prototype pollution.
+**Prevention:** Always validate and filter keys (e.g., explicitly reject `__proto__`, `constructor`, and `prototype`) when assigning properties from untrusted sources like `localStorage` or `JSON.parse` output to an object, or use `Object.create(null)` for data objects.
