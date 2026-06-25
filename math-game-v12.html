@@ -107,6 +107,7 @@
   .iconbtn{border:none;background:var(--card);border-radius:16px;width:clamp(44px,11.5vw,56px);height:clamp(44px,11.5vw,56px);
     font-size:clamp(1.2rem,4.8vw,1.6rem);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12)}
   .iconbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+  .iconbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .jar{display:flex;align-items:center;gap:.25em;background:var(--card);padding:.3em .8em;border-radius:18px;
     box-shadow:0 4px 0 rgba(0,0,0,.12);font-family:'Baloo 2',cursive;font-weight:700;font-size:clamp(1.05rem,4.4vw,1.4rem)}
   .jar .st{filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
@@ -575,10 +576,10 @@
   <!-- PLAY -->
   <section id="play" class="screen hidden">
     <div class="topbar">
-      <button class="iconbtn" id="homeBtn">🏠</button>
+      <button class="iconbtn" id="homeBtn" aria-label="Home">🏠</button>
       <div class="jar" id="jar"><span class="st">⭐</span><span id="starCount">0</span></div>
-      <button class="iconbtn" id="gardenBtn">🌻</button>
-      <button class="iconbtn" id="replayBtn">🔊</button>
+      <button class="iconbtn" id="gardenBtn" aria-label="Garden">🌻</button>
+      <button class="iconbtn" id="replayBtn" aria-label="Replay prompt">🔊</button>
     </div>
     <div class="mode-badge" id="modeBadge"></div>
     <div class="card">
@@ -597,7 +598,7 @@
   <!-- GARDEN -->
   <section id="garden" class="screen hidden">
     <div class="garden-top">
-      <button class="iconbtn" id="gardenBack">🏠</button>
+      <button class="iconbtn" id="gardenBack" aria-label="Back to Home">🏠</button>
       <div class="garden-title">🌻 Pip's Garden</div>
       <div class="jar"><span class="st">⭐</span><span id="gardenStars">0</span></div>
     </div>
