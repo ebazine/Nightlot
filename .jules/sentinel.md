@@ -1,0 +1,4 @@
+## 2024-05-24 - Prototype Pollution in LocalStorage Initialization
+**Vulnerability:** The application blindly parsed user-controlled data from `localStorage` using `JSON.parse()` and merged it into `Store.data` using a `for...in` loop without filtering unsafe keys. Because `hasOwnProperty` does not protect against the `__proto__` key being explicitly defined in the JSON payload, this allowed attackers to overwrite `Object.prototype`, leading to prototype pollution.
+**Learning:** Checking `hasOwnProperty` during object assignment from `JSON.parse()` is insufficient to prevent prototype pollution because the parsed object actually possesses the `__proto__` property itself.
+**Prevention:** Always explicitly reject unsafe keys (`__proto__`, `constructor`, `prototype`) when iterating over and assigning properties from untrusted JSON objects, or use `Object.create(null)` for intermediate parsing.
