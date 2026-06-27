@@ -26,6 +26,7 @@
     --yellow:#ffd23f;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  *:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
   html,body{height:100%}
   body{font-family:'Fredoka',sans-serif;color:var(--ink);background:var(--sky-bot);
     overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -575,10 +576,10 @@
   <!-- PLAY -->
   <section id="play" class="screen hidden">
     <div class="topbar">
-      <button class="iconbtn" id="homeBtn">🏠</button>
+      <button class="iconbtn" id="homeBtn" aria-label="Home">🏠</button>
       <div class="jar" id="jar"><span class="st">⭐</span><span id="starCount">0</span></div>
-      <button class="iconbtn" id="gardenBtn">🌻</button>
-      <button class="iconbtn" id="replayBtn">🔊</button>
+      <button class="iconbtn" id="gardenBtn" aria-label="Garden">🌻</button>
+      <button class="iconbtn" id="replayBtn" aria-label="Replay instruction">🔊</button>
     </div>
     <div class="mode-badge" id="modeBadge"></div>
     <div class="card">
@@ -597,7 +598,7 @@
   <!-- GARDEN -->
   <section id="garden" class="screen hidden">
     <div class="garden-top">
-      <button class="iconbtn" id="gardenBack">🏠</button>
+      <button class="iconbtn" id="gardenBack" aria-label="Home">🏠</button>
       <div class="garden-title">🌻 Pip's Garden</div>
       <div class="jar"><span class="st">⭐</span><span id="gardenStars">0</span></div>
     </div>
@@ -1158,6 +1159,7 @@ function renderThemes(){
   for(var key in THEMES){ if(!THEMES.hasOwnProperty(key)) continue;
     (function(k){ var b=document.createElement('button');
       b.className='theme-btn'+(Store.data.theme===k?' sel':''); b.textContent=THEMES[k].icon;
+      b.setAttribute('aria-label', k + ' theme');
       b.onclick=function(){ initAudio(); sTap(); Store.data.theme=k; Store.save(); renderThemes(); };
       row.appendChild(b); })(key);
   }
