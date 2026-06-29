@@ -1,0 +1,4 @@
+## 2024-05-18 - Fix Prototype Pollution in Store.load
+**Vulnerability:** The application reads JSON from `localStorage` (`pipCountV2`) and iterates over the parsed object using a `for...in` loop to merge it into `Store.data`. It only checks `o.hasOwnProperty(p)`, which evaluates to `true` for a `__proto__` key in a parsed JSON object, leading to prototype pollution. Because of client-side templating and DOM construction without sanitization (e.g. `garden` strings appended using `innerHTML` or string concatenation), this can be leveraged for XSS.
+**Learning:** Relying purely on `hasOwnProperty()` when merging untrusted JSON objects is insufficient. Object prototypes can still be polluted if keys like `__proto__`, `constructor`, or `prototype` are not explicitly filtered.
+**Prevention:** Always explicitly filter unsafe keys (`__proto__`, `constructor`, `prototype`) during manual object merging loops or use safer structured assignment methods.
