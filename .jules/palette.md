@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessible Names for Emoji-Only Buttons and Focus Visible
+**Learning:** Custom UI buttons that strictly use emojis for labels lack accessible names, causing screen readers to skip them or read them improperly. Furthermore, components that strip default browser outlines for custom visual styling fail to communicate visual focus during keyboard navigation.
+**Action:** Always add an explicit `aria-label` attribute to custom buttons lacking text. Always append a global `:focus-visible` rule, optionally inheriting `border-radius`, to preserve explicit focus states without degrading pointer UX.
