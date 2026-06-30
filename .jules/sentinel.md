@@ -1,0 +1,5 @@
+## 2024-05-24 - Prototype Pollution via JSON.parse and localStorage
+
+**Vulnerability:** Client-side Prototype Pollution and DOM-based XSS. Data loaded from `localStorage` using `JSON.parse` was iterated using `for...in` and merged into the application's state object (`Store.data`). The check `o.hasOwnProperty(p)` evaluated to `true` for a malicious payload containing a `__proto__` key. Furthermore, values from `Store.data` were interpolated directly into the `innerHTML` of the parent overlay, resulting in DOM XSS.
+**Learning:** Relying strictly on `hasOwnProperty` during object merging (e.g., in a `for...in` loop) is insufficient to prevent prototype pollution because `JSON.parse` will create an object with the `__proto__` key as an own property if present in the payload. Also, any untrusted data read from `localStorage` must be sanitized before DOM injection.
+**Prevention:** Explicitly filter out dangerous keys (`__proto__`, `constructor`, `prototype`) when assigning properties from parsed JSON payloads. Apply HTML entity encoding to variables prior to injecting them into `innerHTML`.
