@@ -989,10 +989,13 @@ function buildAnswers(step, count){
   }
   for(var i=list.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=list[i]; list[i]=list[j]; list[j]=tmp; }
   var box=$('answers'); box.className='answers'+(count>=4?' compact':''); box.innerHTML='';
+  // ⚡ Bolt optimization: Use DocumentFragment to reduce reflows when building UI
+  var frag=document.createDocumentFragment();
   for(var k=0;k<list.length;k++){
     (function(v){ var btn=document.createElement('button'); btn.className='ans'; btn.textContent=v;
-      btn.onclick=function(){ choose(v,btn); }; box.appendChild(btn); })(list[k]);
+      btn.onclick=function(){ choose(v,btn); }; frag.appendChild(btn); })(list[k]);
   }
+  box.appendChild(frag);
 }
 
 /* ============================================================
@@ -1115,12 +1118,15 @@ function renderGarden(){
   $('gardenStars').textContent=Store.data.stars;
   var g=Store.data.garden, ground=$('gardenGround'); ground.innerHTML='';
   $('gardenEmpty').classList.toggle('hidden', g.length>0);
+  // ⚡ Bolt optimization: Batch DOM insertions to prevent layout thrashing
+  var frag=document.createDocumentFragment();
   for(var i=0;i<g.length;i++){
     var sp=document.createElement('span'); sp.className='plant'; sp.textContent=g[i];
     sp.style.fontSize=(1.4+Math.random()*1.1)+'rem'; sp.style.animationDelay=(Math.random()*2)+'s';
     sp.style.animationDuration=(3+Math.random()*1.5)+'s';
-    if(i===g.length-1) sp.classList.add('new'); ground.appendChild(sp);
+    if(i===g.length-1) sp.classList.add('new'); frag.appendChild(sp);
   }
+  ground.appendChild(frag);
 }
 
 /* ============================================================
@@ -1542,13 +1548,16 @@ function shapeQuestion(){
 function buildShapeAnswers(options, correctLabel){
   var box=$('answers'); box.className='answers'+(options.length>=4?' compact':''); box.innerHTML='';
   $('answers').style.display='flex';
+  // ⚡ Bolt optimization: Batch shape answer button insertions
+  var frag=document.createDocumentFragment();
   for(var k=0;k<options.length;k++){
     (function(label){
       var btn=document.createElement('button'); btn.className='ans ans-word'; btn.textContent=label;
       btn.onclick=function(){ chooseLabel(label, correctLabel, btn); };
-      box.appendChild(btn);
+      frag.appendChild(btn);
     })(options[k]);
   }
+  box.appendChild(frag);
 }
 function chooseLabel(label, correctLabel, btn){
   if(locked) return; initAudio();
