@@ -29,6 +29,7 @@
   html,body{height:100%}
   body{font-family:'Fredoka',sans-serif;color:var(--ink);background:var(--sky-bot);
     overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  button:focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
   #app{position:relative;width:100%;height:100dvh;overflow:hidden}
 
   .scene-bg{position:absolute;inset:0;z-index:0;
@@ -575,10 +576,10 @@
   <!-- PLAY -->
   <section id="play" class="screen hidden">
     <div class="topbar">
-      <button class="iconbtn" id="homeBtn">🏠</button>
+      <button class="iconbtn" id="homeBtn" aria-label="Home">🏠</button>
       <div class="jar" id="jar"><span class="st">⭐</span><span id="starCount">0</span></div>
-      <button class="iconbtn" id="gardenBtn">🌻</button>
-      <button class="iconbtn" id="replayBtn">🔊</button>
+      <button class="iconbtn" id="gardenBtn" aria-label="My Garden">🌻</button>
+      <button class="iconbtn" id="replayBtn" aria-label="Replay Question">🔊</button>
     </div>
     <div class="mode-badge" id="modeBadge"></div>
     <div class="card">
@@ -597,7 +598,7 @@
   <!-- GARDEN -->
   <section id="garden" class="screen hidden">
     <div class="garden-top">
-      <button class="iconbtn" id="gardenBack">🏠</button>
+      <button class="iconbtn" id="gardenBack" aria-label="Back to Home">🏠</button>
       <div class="garden-title">🌻 Pip's Garden</div>
       <div class="jar"><span class="st">⭐</span><span id="gardenStars">0</span></div>
     </div>
