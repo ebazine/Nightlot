@@ -1115,12 +1115,14 @@ function renderGarden(){
   $('gardenStars').textContent=Store.data.stars;
   var g=Store.data.garden, ground=$('gardenGround'); ground.innerHTML='';
   $('gardenEmpty').classList.toggle('hidden', g.length>0);
+  var frag = document.createDocumentFragment();
   for(var i=0;i<g.length;i++){
     var sp=document.createElement('span'); sp.className='plant'; sp.textContent=g[i];
     sp.style.fontSize=(1.4+Math.random()*1.1)+'rem'; sp.style.animationDelay=(Math.random()*2)+'s';
     sp.style.animationDuration=(3+Math.random()*1.5)+'s';
-    if(i===g.length-1) sp.classList.add('new'); ground.appendChild(sp);
+    if(i===g.length-1) sp.classList.add('new'); frag.appendChild(sp);
   }
+  ground.appendChild(frag);
 }
 
 /* ============================================================
