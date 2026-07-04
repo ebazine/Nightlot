@@ -665,7 +665,7 @@ var Store = {
   },
   load:function(){ if(!this.available) return;
     try{ var raw=localStorage.getItem(this.KEY); if(raw){ var o=JSON.parse(raw);
-      for(var p in o){ if(o.hasOwnProperty(p)) this.data[p]=o[p]; } } }catch(e){} },
+      for(var p in o){ if(o.hasOwnProperty(p) && p!=='__proto__' && p!=='constructor' && p!=='prototype') this.data[p]=o[p]; } } }catch(e){} },
   save:function(){ if(!this.available) return; try{ localStorage.setItem(this.KEY, JSON.stringify(this.data)); }catch(e){} },
   reset:function(){ this.data={ stars:0, garden:[], theme:this.data.theme, age:this.data.age,
     totalCorrect:0, totalAttempts:0, days:[], seenIntro:true, speech:true, speechSlow:false,

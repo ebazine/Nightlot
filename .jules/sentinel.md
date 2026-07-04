@@ -1,0 +1,4 @@
+## 2025-01-20 - Prototype Pollution in LocalStorage Parser
+**Vulnerability:** A prototype pollution vulnerability existed in `Store.load()` where data loaded from `localStorage` via `JSON.parse` was merged into the `this.data` object. The check `if(o.hasOwnProperty(p))` was insufficient to prevent keys like `__proto__`, `constructor`, or `prototype` from being copied, as a malicious JSON payload could contain a valid `__proto__` key.
+**Learning:** Relying strictly on `hasOwnProperty` is insufficient to prevent prototype pollution when parsing untrusted JSON. The parsed object will evaluate `hasOwnProperty('__proto__')` to `true` if the malicious payload explicitly includes a `__proto__` key.
+**Prevention:** Always explicitly filter out dangerous keys like `__proto__`, `constructor`, and `prototype` when iterating and merging object keys from untrusted data sources, even after `JSON.parse`.
