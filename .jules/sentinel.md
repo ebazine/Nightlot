@@ -1,0 +1,4 @@
+## 2024-07-07 - Prevent Prototype Pollution in Persistent Store
+**Vulnerability:** The application reads user-controlled data from `localStorage` using `JSON.parse` and iterates over it to merge into the `Store.data` object. Although it checks `hasOwnProperty(p)`, it does not explicitly filter out the `__proto__` key, which evaluates to `true` for `hasOwnProperty` on the parsed object, resulting in a Prototype Pollution vulnerability.
+**Learning:** Relying solely on `hasOwnProperty` is insufficient to prevent prototype pollution when parsing untrusted JSON data into an object, as `JSON.parse` will create an object with `__proto__` as an own property if it is in the payload string.
+**Prevention:** Always explicitly check and reject keys named `__proto__`, `constructor`, and `prototype` when iterating over keys of parsed JSON objects to merge into application state.
