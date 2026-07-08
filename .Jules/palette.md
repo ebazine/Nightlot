@@ -1,0 +1,3 @@
+## 2023-10-24 - Add ARIA Labels and Focus Styles to Icon-only Buttons
+**Learning:** Icon-only (emoji) buttons in the math game (like Home, Garden, Replay, and themes) lack accessible names for screen readers and visible focus indicators for keyboard users. This creates a barrier for users relying on assistive technologies or keyboard navigation.
+**Action:** When implementing custom icon-only buttons, explicitly add an `aria-label` to provide a descriptive name for screen readers. Furthermore, implement a global `:focus-visible` CSS rule (e.g., `*:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }`) using existing design system colors to restore accessible keyboard focus indicators.
