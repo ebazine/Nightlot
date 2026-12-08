@@ -751,8 +751,19 @@ function bubble(text){ var b=$('bubble'); if(!b) return; b.textContent=text; b.c
 /* ============================================================
    NAVIGATION
    ============================================================ */
-function show(s){ $('start').classList.add('hidden'); $('play').classList.add('hidden'); $('garden').classList.add('hidden'); $(s).classList.remove('hidden'); }
-function goStart(){ cancelSpeech(); clearInterval(breakTimer); renderStreak(); show('start'); }
+function show(s) {
+  $('start').classList.add('hidden');
+  $('play').classList.add('hidden');
+  $('garden').classList.add('hidden');
+  $(s).classList.remove('hidden');
+}
+
+function goStart() {
+  cancelSpeech();
+  clearInterval(breakTimer);
+  renderStreak();
+  show('start');
+}
 var MODE_META={
   count:['🔢','Counting'], tap:['👆','Tap & Count'], make:['🔟','Make Number'], peek:['👀','Quick Peek'],
   tens:['🧱','Tens & Ones'], skip:['👟','Skip Count'], line:['🐌','Number Line'], next:['➡️',"What's Next"],
