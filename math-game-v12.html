@@ -1759,7 +1759,11 @@ function memTap(card){
   }
 }
 /* shared success for fully-interactive modes (memory) that award one star on completion */
-function succeedInteractive(){ tries=0; reviewing=false; succeed(false); }
+function succeedInteractive() {
+  tries = 0;
+  reviewing = false;
+  succeed(false);
+}
 /* ============================================================
    INIT / WIRING
    ============================================================ */
