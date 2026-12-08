@@ -1581,8 +1581,13 @@ function sortQuestion(){
 /* ============================================================
    DAILY STREAK + GOAL  (feature 2)
    ============================================================ */
-function yesterdayStr(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
-function refreshStreak(){
+function yesterdayStr() {
+  var d = new Date();
+  d.setDate(d.getDate() - 1);
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+}
+
+function refreshStreak() {
   var t=today(), y=yesterdayStr();
   if(Store.data.lastDay===t){ pendingNewStreak=null; }
   else if(Store.data.lastDay===y){ pendingNewStreak=(Store.data.streak||0)+1; Store.data.todayStars=0; Store.save(); }
