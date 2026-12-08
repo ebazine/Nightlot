@@ -1,0 +1,3 @@
+## 2024-03-24 - Missing ARIA Labels on Navigation Icons
+**Learning:** Icon-only navigation buttons in the primary game layout lack screen reader support, relying entirely on visual emoji representation.
+**Action:** Always verify that elements using only emoji or SVG icons for context include descriptive `aria-label` attributes to ensure they are accessible via keyboard and screen reader navigation.
