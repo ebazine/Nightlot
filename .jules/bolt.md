@@ -1,0 +1,3 @@
+## 2026-06-20 - DocumentFragment prevents layout thrashing
+**Learning:** Directly appending multiple elements to the DOM inside loops using `appendChild` causes severe layout thrashing and reflows. Even in simple logic like rendering UI elements, this is a major frontend performance bottleneck. Using `DocumentFragment` is highly effective because it avoids live DOM interactions until all new elements are batched together.
+**Action:** Always batch DOM manipulations by creating a `DocumentFragment`, appending elements to the fragment in a loop, and then appending the fragment to the DOM in a single operation.
