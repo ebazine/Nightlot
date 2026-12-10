@@ -482,6 +482,9 @@
   .shp{animation:drop .4s ease, shfloat 3.4s ease-in-out .45s infinite}
   @keyframes shfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
+  button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
   @media (prefers-reduced-motion: reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -502,8 +505,8 @@
         <h1 id="title">Count with Pip!</h1>
       </div>
       <div class="home-meta">
-        <div class="chip" id="streakChip"><span id="streakFlame">🔥</span><span id="streakNum">0</span></div>
-        <div class="chip goalchip"><span class="goalfill" id="goalFill"></span><span class="goaltxt">⭐<span id="todayNum">0</span>/<span id="goalNum">10</span></span></div>
+        <div class="chip" id="streakChip"><span id="streakFlame" aria-hidden="true">🔥</span><span class="sr-only">Streak: </span><span id="streakNum">0</span></div>
+        <div class="chip goalchip"><span class="goalfill" id="goalFill"></span><span class="goaltxt"><span aria-hidden="true">⭐</span><span class="sr-only">Stars today: </span><span id="todayNum">0</span>/<span id="goalNum">10</span></span></div>
       </div>
     </div>
 
@@ -575,10 +578,10 @@
   <!-- PLAY -->
   <section id="play" class="screen hidden">
     <div class="topbar">
-      <button class="iconbtn" id="homeBtn">🏠</button>
-      <div class="jar" id="jar"><span class="st">⭐</span><span id="starCount">0</span></div>
-      <button class="iconbtn" id="gardenBtn">🌻</button>
-      <button class="iconbtn" id="replayBtn">🔊</button>
+      <button class="iconbtn" id="homeBtn" aria-label="Home">🏠</button>
+      <div class="jar" id="jar"><span class="st" aria-hidden="true">⭐</span><span class="sr-only">Stars: </span><span id="starCount">0</span></div>
+      <button class="iconbtn" id="gardenBtn" aria-label="Garden">🌻</button>
+      <button class="iconbtn" id="replayBtn" aria-label="Replay prompt">🔊</button>
     </div>
     <div class="mode-badge" id="modeBadge"></div>
     <div class="card">
@@ -597,9 +600,9 @@
   <!-- GARDEN -->
   <section id="garden" class="screen hidden">
     <div class="garden-top">
-      <button class="iconbtn" id="gardenBack">🏠</button>
-      <div class="garden-title">🌻 Pip's Garden</div>
-      <div class="jar"><span class="st">⭐</span><span id="gardenStars">0</span></div>
+      <button class="iconbtn" id="gardenBack" aria-label="Home">🏠</button>
+      <div class="garden-title"><span aria-hidden="true">🌻</span> Pip's Garden</div>
+      <div class="jar"><span class="st" aria-hidden="true">⭐</span><span class="sr-only">Stars: </span><span id="gardenStars">0</span></div>
     </div>
     <div class="garden-empty hidden" id="gardenEmpty">Answer questions to grow your garden! 🌱</div>
     <div class="garden-pip">🦊</div>
@@ -1158,6 +1161,7 @@ function renderThemes(){
   for(var key in THEMES){ if(!THEMES.hasOwnProperty(key)) continue;
     (function(k){ var b=document.createElement('button');
       b.className='theme-btn'+(Store.data.theme===k?' sel':''); b.textContent=THEMES[k].icon;
+      b.setAttribute('aria-label', k + ' theme');
       b.onclick=function(){ initAudio(); sTap(); Store.data.theme=k; Store.save(); renderThemes(); };
       row.appendChild(b); })(key);
   }
