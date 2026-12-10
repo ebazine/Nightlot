@@ -26,6 +26,7 @@
     --yellow:#ffd23f;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  *:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   html,body{height:100%}
   body{font-family:'Fredoka',sans-serif;color:var(--ink);background:var(--sky-bot);
     overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -575,10 +576,10 @@
   <!-- PLAY -->
   <section id="play" class="screen hidden">
     <div class="topbar">
-      <button class="iconbtn" id="homeBtn">🏠</button>
+      <button class="iconbtn" id="homeBtn" aria-label="Home">🏠</button>
       <div class="jar" id="jar"><span class="st">⭐</span><span id="starCount">0</span></div>
-      <button class="iconbtn" id="gardenBtn">🌻</button>
-      <button class="iconbtn" id="replayBtn">🔊</button>
+      <button class="iconbtn" id="gardenBtn" aria-label="Garden">🌻</button>
+      <button class="iconbtn" id="replayBtn" aria-label="Replay prompt">🔊</button>
     </div>
     <div class="mode-badge" id="modeBadge"></div>
     <div class="card">
@@ -597,7 +598,7 @@
   <!-- GARDEN -->
   <section id="garden" class="screen hidden">
     <div class="garden-top">
-      <button class="iconbtn" id="gardenBack">🏠</button>
+      <button class="iconbtn" id="gardenBack" aria-label="Home">🏠</button>
       <div class="garden-title">🌻 Pip's Garden</div>
       <div class="jar"><span class="st">⭐</span><span id="gardenStars">0</span></div>
     </div>
@@ -1157,7 +1158,7 @@ function renderThemes(){
   var row=$('themeRow'); row.innerHTML='';
   for(var key in THEMES){ if(!THEMES.hasOwnProperty(key)) continue;
     (function(k){ var b=document.createElement('button');
-      b.className='theme-btn'+(Store.data.theme===k?' sel':''); b.textContent=THEMES[k].icon;
+      b.className='theme-btn'+(Store.data.theme===k?' sel':''); b.textContent=THEMES[k].icon; b.setAttribute('aria-label', k + ' theme');
       b.onclick=function(){ initAudio(); sTap(); Store.data.theme=k; Store.save(); renderThemes(); };
       row.appendChild(b); })(key);
   }
@@ -1183,7 +1184,7 @@ function openParent(){
       '<div class="stat"><div class="n">'+reviewCount()+'</div><div class="l">facts to review</div></div>'+
     '</div>'+
     '<div class="prow"><span class="pl">Age (sets difficulty)</span><div class="seg">'+
-      '<button class="mini" id="pAgeMinus">−</button><span class="agev" id="pAgeNum">'+d.age+'</span><button class="mini" id="pAgePlus">+</button></div></div>'+
+      '<button class="mini" id="pAgeMinus" aria-label="younger">−</button><span class="agev" id="pAgeNum">'+d.age+'</span><button class="mini" id="pAgePlus" aria-label="older">+</button></div></div>'+
     '<div class="prow"><span class="pl">Daily star goal</span><div class="seg" id="segGoal">'+
       '<button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div>'+
     '<div class="prow"><span class="pl">Number of dice</span><div class="seg" id="segDice">'+
@@ -1731,7 +1732,7 @@ function setupMemory(){
   var cols = items.length<=6?3:4;
   var html='<div class="mem-grid" style="grid-template-columns:repeat('+cols+',1fr)">';
   for(var k=0;k<items.length;k++){
-    html+='<button class="mcard" data-id="'+items[k].id+'" data-k="'+k+'"><span class="back">\u2753</span><span class="face">'+items[k].face+'</span></button>';
+    html+='<button class="mcard" data-id="'+items[k].id+'" data-k="'+k+'" aria-label="Memory card"><span class="back">\u2753</span><span class="face">'+items[k].face+'</span></button>';
   }
   html+='</div><div class="mem-hint">Find the pairs that match!</div>';
   $('visual').innerHTML=html;
