@@ -1,0 +1,4 @@
+## 2024-11-04 - Prototype Pollution in LocalStorage State Restoration
+**Vulnerability:** The application was vulnerable to prototype pollution when restoring the persistent state from `localStorage` using `JSON.parse` and directly assigning key/values to the state object without filtering keys, meaning malicious objects loaded from `localStorage` could poison the prototype chain.
+**Learning:** Even entirely client-side, offline games using purely frontend data storage like `localStorage` are susceptible to prototype pollution if the parsing and data assignment process blindly trusts keys within the serialized JSON data.
+**Prevention:** Always explicitly check and filter out prototype-modifying keys (e.g. `__proto__`, `constructor`, `prototype`) when iterating over and assigning object properties obtained from uncontrolled input like `localStorage`, or when doing object merges.
