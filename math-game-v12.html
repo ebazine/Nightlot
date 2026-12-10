@@ -41,6 +41,8 @@
   .screen{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:1.6vh;padding:2.4vh 4vw;text-align:center;animation:fadein .35s ease}
   .hidden{display:none!important}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+  button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
   @keyframes fadein{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 
   h1{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(1.9rem,8vw,3.6rem);color:#fff;
@@ -502,8 +504,8 @@
         <h1 id="title">Count with Pip!</h1>
       </div>
       <div class="home-meta">
-        <div class="chip" id="streakChip"><span id="streakFlame">🔥</span><span id="streakNum">0</span></div>
-        <div class="chip goalchip"><span class="goalfill" id="goalFill"></span><span class="goaltxt">⭐<span id="todayNum">0</span>/<span id="goalNum">10</span></span></div>
+        <div class="chip" id="streakChip"><span id="streakFlame" aria-hidden="true">🔥</span><span class="sr-only">Day streak: </span><span id="streakNum">0</span></div>
+        <div class="chip goalchip"><span class="goalfill" id="goalFill"></span><span class="goaltxt"><span aria-hidden="true">⭐</span><span class="sr-only">Today's stars: </span><span id="todayNum">0</span>/<span id="goalNum">10</span></span></div>
       </div>
     </div>
 
@@ -575,10 +577,10 @@
   <!-- PLAY -->
   <section id="play" class="screen hidden">
     <div class="topbar">
-      <button class="iconbtn" id="homeBtn">🏠</button>
-      <div class="jar" id="jar"><span class="st">⭐</span><span id="starCount">0</span></div>
-      <button class="iconbtn" id="gardenBtn">🌻</button>
-      <button class="iconbtn" id="replayBtn">🔊</button>
+      <button class="iconbtn" id="homeBtn" aria-label="Go home">🏠</button>
+      <div class="jar" id="jar"><span class="st" aria-hidden="true">⭐</span><span class="sr-only">Stars: </span><span id="starCount">0</span></div>
+      <button class="iconbtn" id="gardenBtn" aria-label="Go to garden">🌻</button>
+      <button class="iconbtn" id="replayBtn" aria-label="Replay prompt">🔊</button>
     </div>
     <div class="mode-badge" id="modeBadge"></div>
     <div class="card">
@@ -597,9 +599,9 @@
   <!-- GARDEN -->
   <section id="garden" class="screen hidden">
     <div class="garden-top">
-      <button class="iconbtn" id="gardenBack">🏠</button>
+      <button class="iconbtn" id="gardenBack" aria-label="Go home">🏠</button>
       <div class="garden-title">🌻 Pip's Garden</div>
-      <div class="jar"><span class="st">⭐</span><span id="gardenStars">0</span></div>
+      <div class="jar"><span class="st" aria-hidden="true">⭐</span><span class="sr-only">Stars: </span><span id="gardenStars">0</span></div>
     </div>
     <div class="garden-empty hidden" id="gardenEmpty">Answer questions to grow your garden! 🌱</div>
     <div class="garden-pip">🦊</div>
@@ -1158,6 +1160,7 @@ function renderThemes(){
   for(var key in THEMES){ if(!THEMES.hasOwnProperty(key)) continue;
     (function(k){ var b=document.createElement('button');
       b.className='theme-btn'+(Store.data.theme===k?' sel':''); b.textContent=THEMES[k].icon;
+      b.setAttribute('aria-label', k + ' theme');
       b.onclick=function(){ initAudio(); sTap(); Store.data.theme=k; Store.save(); renderThemes(); };
       row.appendChild(b); })(key);
   }
@@ -1183,7 +1186,7 @@ function openParent(){
       '<div class="stat"><div class="n">'+reviewCount()+'</div><div class="l">facts to review</div></div>'+
     '</div>'+
     '<div class="prow"><span class="pl">Age (sets difficulty)</span><div class="seg">'+
-      '<button class="mini" id="pAgeMinus">−</button><span class="agev" id="pAgeNum">'+d.age+'</span><button class="mini" id="pAgePlus">+</button></div></div>'+
+      '<button class="mini" id="pAgeMinus" aria-label="younger">−</button><span class="agev" id="pAgeNum">'+d.age+'</span><button class="mini" id="pAgePlus" aria-label="older">+</button></div></div>'+
     '<div class="prow"><span class="pl">Daily star goal</span><div class="seg" id="segGoal">'+
       '<button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div>'+
     '<div class="prow"><span class="pl">Number of dice</span><div class="seg" id="segDice">'+
