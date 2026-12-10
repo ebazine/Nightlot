@@ -665,7 +665,7 @@ var Store = {
   },
   load:function(){ if(!this.available) return;
     try{ var raw=localStorage.getItem(this.KEY); if(raw){ var o=JSON.parse(raw);
-      for(var p in o){ if(o.hasOwnProperty(p)) this.data[p]=o[p]; } } }catch(e){} },
+      for(var p in o){ if(o.hasOwnProperty(p) && p!=='__proto__' && p!=='constructor' && p!=='prototype') this.data[p]=o[p]; } } }catch(e){} },
   save:function(){ if(!this.available) return; try{ localStorage.setItem(this.KEY, JSON.stringify(this.data)); }catch(e){} },
   reset:function(){ this.data={ stars:0, garden:[], theme:this.data.theme, age:this.data.age,
     totalCorrect:0, totalAttempts:0, days:[], seenIntro:true, speech:true, speechSlow:false,
@@ -690,6 +690,7 @@ var SETUP_MODES={tap:1,compare:1,make:1,peek:1,balance:1,pyramid:1,memory:1};
    HELPERS
    ============================================================ */
 function $(id){ return document.getElementById(id); }
+function esc(str){ return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 function rint(min,max){ if(max<min) max=min; return Math.floor(Math.random()*(max-min+1))+min; }
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
 function themeObjs(){ return THEMES[Store.data.theme].objs; }
@@ -1174,16 +1175,16 @@ function openParent(){
   '<div class="panel" onclick="event.stopPropagation()">'+
     '<h2>For Grown-ups</h2><div class="lock">Settings &amp; progress</div>'+
     '<div class="stats">'+
-      '<div class="stat"><div class="n">'+d.stars+'</div><div class="l">⭐ stars earned</div></div>'+
-      '<div class="stat"><div class="n">'+d.garden.length+'</div><div class="l">🌱 plants grown</div></div>'+
-      '<div class="stat"><div class="n">'+d.totalAttempts+'</div><div class="l">questions done</div></div>'+
-      '<div class="stat"><div class="n">'+acc+'%</div><div class="l">first-try correct</div></div>'+
-      '<div class="stat"><div class="n">'+d.days.length+'</div><div class="l">days played</div></div>'+
+      '<div class="stat"><div class="n">'+esc(d.stars)+'</div><div class="l">⭐ stars earned</div></div>'+
+      '<div class="stat"><div class="n">'+esc(d.garden.length)+'</div><div class="l">🌱 plants grown</div></div>'+
+      '<div class="stat"><div class="n">'+esc(d.totalAttempts)+'</div><div class="l">questions done</div></div>'+
+      '<div class="stat"><div class="n">'+esc(acc)+'%</div><div class="l">first-try correct</div></div>'+
+      '<div class="stat"><div class="n">'+esc(d.days.length)+'</div><div class="l">days played</div></div>'+
       '<div class="stat"><div class="n">'+(Store.available?'✓':'–')+'</div><div class="l">progress saved</div></div>'+
-      '<div class="stat"><div class="n">'+reviewCount()+'</div><div class="l">facts to review</div></div>'+
+      '<div class="stat"><div class="n">'+esc(reviewCount())+'</div><div class="l">facts to review</div></div>'+
     '</div>'+
     '<div class="prow"><span class="pl">Age (sets difficulty)</span><div class="seg">'+
-      '<button class="mini" id="pAgeMinus">−</button><span class="agev" id="pAgeNum">'+d.age+'</span><button class="mini" id="pAgePlus">+</button></div></div>'+
+      '<button class="mini" id="pAgeMinus">−</button><span class="agev" id="pAgeNum">'+esc(d.age)+'</span><button class="mini" id="pAgePlus">+</button></div></div>'+
     '<div class="prow"><span class="pl">Daily star goal</span><div class="seg" id="segGoal">'+
       '<button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div>'+
     '<div class="prow"><span class="pl">Number of dice</span><div class="seg" id="segDice">'+
