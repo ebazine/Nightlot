@@ -1,0 +1,4 @@
+## 2024-05-15 - Fix Prototype Pollution Vulnerability
+**Vulnerability:** A prototype pollution vulnerability in `Store.load` existed because data parsed from `localStorage` via `JSON.parse` was copied to the state object `Store.data`. The key filtering relied solely on `hasOwnProperty`, which is bypassed if a malicious payload contains a `"__proto__"` key.
+**Learning:** `JSON.parse()` will return objects where `hasOwnProperty('__proto__')` evaluates to true if the payload has that key. Relying strictly on `hasOwnProperty` during object merging (e.g., in a `for...in` loop) is insufficient to prevent prototype pollution.
+**Prevention:** Always explicitly filter dangerous keys like `__proto__`, `constructor`, and `prototype` when merging object properties from untrusted sources, such as parsed JSON from client-side storage or external API responses.
