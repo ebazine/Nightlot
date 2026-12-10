@@ -72,6 +72,7 @@
 
   /* start menu */
   #start{justify-content:flex-start;padding-top:2vh;overflow-y:auto}
+  button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
   .stepper{display:flex;align-items:center;gap:.5em;background:var(--card);border-radius:22px;
     padding:.35em .55em;box-shadow:0 4px 0 rgba(0,0,0,.12)}
   .stepper button{border:none;width:clamp(40px,11vw,52px);height:clamp(40px,11vw,52px);border-radius:14px;
@@ -575,10 +576,10 @@
   <!-- PLAY -->
   <section id="play" class="screen hidden">
     <div class="topbar">
-      <button class="iconbtn" id="homeBtn">🏠</button>
+      <button class="iconbtn" id="homeBtn" aria-label="Go home">🏠</button>
       <div class="jar" id="jar"><span class="st">⭐</span><span id="starCount">0</span></div>
-      <button class="iconbtn" id="gardenBtn">🌻</button>
-      <button class="iconbtn" id="replayBtn">🔊</button>
+      <button class="iconbtn" id="gardenBtn" aria-label="Go to garden">🌻</button>
+      <button class="iconbtn" id="replayBtn" aria-label="Replay audio">🔊</button>
     </div>
     <div class="mode-badge" id="modeBadge"></div>
     <div class="card">
@@ -597,7 +598,7 @@
   <!-- GARDEN -->
   <section id="garden" class="screen hidden">
     <div class="garden-top">
-      <button class="iconbtn" id="gardenBack">🏠</button>
+      <button class="iconbtn" id="gardenBack" aria-label="Go home">🏠</button>
       <div class="garden-title">🌻 Pip's Garden</div>
       <div class="jar"><span class="st">⭐</span><span id="gardenStars">0</span></div>
     </div>
