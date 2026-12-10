@@ -1,0 +1,4 @@
+## 2024-06-15 - [Prototype Pollution]
+**Vulnerability:** The application was vulnerable to prototype pollution via insecure deserialization. User-supplied JSON data from `localStorage` was loaded and iterated over without filtering `__proto__`, `constructor`, or `prototype` keys. A malicious local payload could pollute the global Object prototype.
+**Learning:** Even client-side local storage mechanisms can be attack vectors if data is parsed and merged unsafely into objects. It's essential to sanitize or carefully copy properties when deserializing untrusted or potentially modified local data.
+**Prevention:** Filter out dangerous keys like `__proto__`, `constructor`, and `prototype` when looping through properties of parsed JSON objects to merge into application state objects, or use `Object.create(null)` for state objects where prototype inheritance is not needed.
